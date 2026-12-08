@@ -1,3 +1,14 @@
+// modo editor: só carrega para quem tem a chave local; visitante normal nunca toca no localhost
+try {
+  const edHash = location.hash, edPort = edHash.match(/editor-port=(\d+)/);
+  const ed = JSON.parse(localStorage.getItem('tales-editor') || 'null');
+  if (ed || edHash.includes('editor=')) {
+    const s = document.createElement('script');
+    s.src = 'http://127.0.0.1:' + ((edPort && edPort[1]) || (ed && ed.port) || 4321) + '/assets/editor.js';
+    document.head.appendChild(s);
+  }
+} catch (e) {}
+
 (() => {
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
@@ -45,6 +56,7 @@
     'hero.l1': 'Your idea becomes', 'hero.l2': 'a real product.', 'hero.l3': 'See what I\'ve shipped.',
     'hero.sub': 'Node and TypeScript on the server, React and React Native on the screen, language models in between. In my spare time, I make games.',
     'hero.cta1': 'Message me on WhatsApp', 'hero.cta2': 'See the projects',
+    'hero.me': 'me, in Fortaleza', 'note.desk': 'all of this is live', 'note.leap': 'real search, recorded from the app', 'note.phc': 'it cites the source. always.', 'note.hw': '512 MB. on the real device.', 'journey.cap': 'UECE, Fortaleza',
     'stat.products': 'products in production', 'stat.doctors': 'people have accessed Leap Notes', 'stat.hn': '2.5M', 'stat.dn': '6,100+', 'stat.games': 'playable original games', 'stat.headlines': 'headlines with AI',
     'show.t1': '23K notes saved', 'show.t2': 'App Store · Play', 'show.t3': 'own ROM · 512 MB', 'show.t4': '2.5M headlines', 'show.t5': 'pure WebGL', 'show.t6': '100% procedural', 'show.t7': '3D anatomy', 'show.t8': 'a 2014 tablet', 'show.t9': 'school dashboard', 'show.t10': 'artificial life', 'show.t11': 'AI that cites sources', 'show.t12': 'voice tutor', 'show.t13': '7 med schools', 'show.t14': 'native reader', 'show.t15': 'in-house checkout', 'show.t16': 'native apps, no Gradle',
     'products.eyebrow': '01 · Products', 'products.title': 'Three products live,', 'products.title2': 'with people on the other side.',
@@ -166,13 +178,8 @@
   nav.addEventListener('click', e => { if (e.target.tagName === 'A') { nav.classList.remove('open'); burger.setAttribute('aria-expanded', 'false'); } });
 
   /* ---------- topbar + progress ---------- */
-  const topbar = $('.topbar'), bar = $('.progress span');
-  const onScroll = () => {
-    const y = window.scrollY;
-    topbar.classList.toggle('scrolled', y > 40);
-    const max = document.documentElement.scrollHeight - innerHeight;
-    bar.style.transform = `scaleX(${max > 0 ? y / max : 0})`;
-  };
+  const topbar = $('.topbar');
+  const onScroll = () => { topbar.classList.toggle('scrolled', window.scrollY > 40); };
   addEventListener('scroll', onScroll, { passive: true }); onScroll();
 
   /* ---------- reveal ---------- */
@@ -201,184 +208,7 @@
   $$('.count').forEach(el => cio.observe(el));
 
   /* ---------- accent per section ---------- */
-  const root = document.documentElement;
-  const aio = new IntersectionObserver((entries) => {
-    entries.forEach(en => { if (en.isIntersecting) root.style.setProperty('--accent', en.target.dataset.accent); });
-  }, { rootMargin: '-45% 0px -45% 0px', threshold: 0 });
-  $$('[data-accent]:not(.showcase-slide)').forEach(el => aio.observe(el));
+  // Cada seção usa a própria cor de caneta.
+  $$('[data-accent]').forEach(el => el.style.setProperty('--accent', el.dataset.accent));
 
-  /* ---------- hero mosaic ---------- */
-  // As colunas só animam com a abertura na tela: fora dela o compositor fica livre.
-  {
-    const mosaic = $('#mosaic');
-    new IntersectionObserver(([en]) => mosaic.classList.toggle('is-off', !en.isIntersecting)).observe(mosaic);
-  }
-
-  /* ---------- cursor + magnetic ---------- */
-  if (fine && !reduce) {
-    const cur = $('.cursor');
-    let mx = innerWidth / 2, my = innerHeight / 2, rx = mx, ry = my;
-    addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; }, { passive: true });
-    let craf = 0;
-    const loop = () => {
-      rx += (mx - rx) * 0.35; ry += (my - ry) * 0.35;
-      cur.style.transform = `translate3d(${rx}px,${ry}px,0)`;
-      craf = Math.abs(mx - rx) + Math.abs(my - ry) > 0.3 ? requestAnimationFrame(loop) : 0;
-    };
-    addEventListener('mousemove', () => { craf ||= requestAnimationFrame(loop); }, { passive: true });
-    $$('a, button').forEach(el => {
-      el.addEventListener('mouseenter', () => document.body.classList.add('hovering'));
-      el.addEventListener('mouseleave', () => document.body.classList.remove('hovering'));
-    });
-    $$('.magnetic').forEach(el => {
-      el.addEventListener('mousemove', e => {
-        const r = el.getBoundingClientRect();
-        const dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height / 2);
-        el.style.transform = `translate(${dx * 0.18}px, ${dy * 0.22}px)`;
-      });
-      el.addEventListener('mouseleave', () => { el.style.transform = ''; });
-    });
-  }
-
-  /* ---------- terrain ---------- */
-  const cv = $('#terrain');
-  const gl = cv && cv.getContext('webgl2', { alpha: false, antialias: false, powerPreference: 'low-power' });
-  if (gl) {
-    const vert = `#version 300 es
-      void main() {
-        vec2 v = vec2((gl_VertexID << 1) & 2, gl_VertexID & 2);
-        gl_Position = vec4(v * 2. - 1., 0., 1.);
-      }`;
-    const frag = `#version 300 es
-      precision highp float;
-      uniform vec2 uRes;
-      uniform float uTime, uScroll, uQuality;
-      uniform vec3 uAccent, uMouse, uRipple;
-      out vec4 color;
-
-      // Integer hash: a float one rounds differently per GPU and tears the contours along noise cell edges.
-      float hash(ivec2 cell) {
-        uvec2 v = uvec2(cell) * 1664525u + 1013904223u;
-        v.x += v.y * 1664525u;
-        v.y += v.x * 1664525u;
-        v ^= v >> 16u;
-        v.x += v.y * 1664525u;
-        return float(v.x >> 8u) / 16777216.;
-      }
-      float noise(vec2 p) {
-        ivec2 i = ivec2(floor(p));
-        vec2 f = fract(p);
-        vec2 u = f * f * f * (f * (f * 6. - 15.) + 10.);
-        return mix(mix(hash(i), hash(i + ivec2(1, 0)), u.x), mix(hash(i + ivec2(0, 1)), hash(i + ivec2(1, 1)), u.x), u.y);
-      }
-      float fbm(vec2 p, int octaves) {
-        const mat2 turn = mat2(.8, .6, -.6, .8);
-        float amp = .5, sum = 0.;
-        for (int i = 0; i < octaves; i++) { sum += amp * noise(p); p = turn * p * 2.03 + 7.1; amp *= .5; }
-        return sum;
-      }
-      float contour(float v, float width) {
-        float w = max(fwidth(v), 1e-4);
-        float line = 1. - smoothstep(0., width, abs(fract(v - .5) - .5) / w);
-        return line * (1. - smoothstep(.3, .65, w));
-      }
-      void main() {
-        vec2 uv = (gl_FragCoord.xy - .5 * uRes) / uRes.y;
-        vec2 p = uv * 1.7 - vec2(0., uScroll);
-        vec2 warp = vec2(fbm(p + uTime * .035, 2), fbm(p + vec2(5.2, 1.3) - uTime * .028, 2)) * 1.3;
-        float h = fbm(p + warp * .95, 3);
-
-        float mouse = length(uv - uMouse.xy);
-        h += uMouse.z * .13 * exp(-mouse * mouse * 16.);
-
-        float age = uRipple.z;
-        float ring = exp(-pow((length(uv - uRipple.xy) - age * .8) * 6., 2.)) * exp(-age * 1.5);
-        h += ring * .045;
-
-        float v = h * 24.;
-        float light = (.07 * contour(v, 1.1) + .16 * contour(v / 5., 1.5)) * uQuality;
-        light *= 1. + 2.2 * uMouse.z * exp(-mouse * mouse * 9.) + 3. * ring;
-
-        vec2 cell = p * 1.25;
-        vec2 cross = abs(fract(cell + .5) - .5) * uRes.y / 2.125;
-        if ((cross.x < .7 && cross.y < 6.) || (cross.y < .7 && cross.x < 6.)) light += .2;
-
-        vec3 ground = vec3(.039, .039, .059) + uAccent * .012 * floor(v / 5.);
-        color = vec4(ground + uAccent * light, 1.);
-      }`;
-    const compile = (type, source) => {
-      const shader = gl.createShader(type);
-      gl.shaderSource(shader, source);
-      gl.compileShader(shader);
-      return shader;
-    };
-    const program = gl.createProgram();
-    gl.attachShader(program, compile(gl.VERTEX_SHADER, vert));
-    gl.attachShader(program, compile(gl.FRAGMENT_SHADER, frag));
-    gl.linkProgram(program);
-    gl.useProgram(program);
-    const uniform = Object.fromEntries(['uRes', 'uTime', 'uScroll', 'uQuality', 'uAccent', 'uMouse', 'uRipple'].map(n => [n, gl.getUniformLocation(program, n)]));
-
-    const rgb = (hex) => { const n = parseInt(hex.slice(1), 16); return [(n >> 16) / 255, ((n >> 8) & 255) / 255, (n & 255) / 255]; };
-    const toMap = (x, y) => [(x - innerWidth / 2) / innerHeight, (innerHeight / 2 - y) / innerHeight];
-    const accentNow = () => rgb(root.style.getPropertyValue('--accent').trim() || '#c4a6ff');
-    let accent = accentNow(), scroll = scrollY, mouse = [0, 0], mouseTarget = [0, 0], strength = 0, strengthTarget = 0;
-    let ripple = [0, 0], rippleStart = -1e4, last = 0, quality = 1, frames = 0, windowStart = 0;
-
-    const render = (now) => {
-      const target = accentNow();
-      accent = accent.map((c, i) => c + (target[i] - c) * .07);
-      scroll += (scrollY - scroll) * .12;
-      mouse = mouse.map((c, i) => c + (mouseTarget[i] - c) * .14);
-      strength += (strengthTarget - strength) * .08;
-      gl.uniform2f(uniform.uRes, cv.width, cv.height);
-      gl.uniform1f(uniform.uTime, now / 1000);
-      gl.uniform1f(uniform.uQuality, quality);
-      gl.uniform1f(uniform.uScroll, scroll / innerHeight * .55);
-      gl.uniform3f(uniform.uAccent, ...accent);
-      gl.uniform3f(uniform.uMouse, mouse[0], mouse[1], strength);
-      gl.uniform3f(uniform.uRipple, ripple[0], ripple[1], (now - rippleStart) / 1000);
-      gl.drawArrays(gl.TRIANGLES, 0, 3);
-    };
-    const size = () => {
-      const dpr = .6 * quality; // contornos finos: meia resolução já basta e custa ~4x menos
-      cv.width = innerWidth * dpr;
-      cv.height = innerHeight * dpr;
-      gl.viewport(0, 0, cv.width, cv.height);
-      if (reduce) render(0);
-    };
-    size();
-    addEventListener('resize', size);
-
-    if (!reduce) {
-      if (fine) {
-        addEventListener('pointermove', e => { mouseTarget = toMap(e.clientX, e.clientY); strengthTarget = 1; }, { passive: true });
-        document.documentElement.addEventListener('mouseleave', () => { strengthTarget = 0; });
-      }
-      { // uma onda de entrada saindo do mosaico
-        const r = $('#mosaic').getBoundingClientRect();
-        ripple = toMap(r.left + r.width / 2, r.top + r.height * .4);
-        rippleStart = performance.now();
-      }
-      // Parado, o relevo respira a ~8 fps; rolando, com o mouse ou com a onda, sobe para ~30.
-      let lastMove = 0;
-      addEventListener('scroll', () => { lastMove = performance.now(); }, { passive: true });
-      if (fine) addEventListener('pointermove', () => { lastMove = performance.now(); }, { passive: true });
-      const loop = (now) => {
-        requestAnimationFrame(loop);
-        if (document.hidden) { frames = 0; return; }
-        const busy = now - lastMove < 900 || now - rippleStart < 2500 || Math.abs(scrollY - scroll) > 1;
-        if (now - last < (busy ? 33 : 125)) return;
-        last = now;
-        if (!busy) { frames = 0; render(now); return; } // só mede o custo no ritmo cheio
-        if (!frames) windowStart = now;
-        if (++frames > 30) {
-          frames = 0;
-          if ((now - windowStart) / 30 > 45 && quality > .6) { quality *= .8; size(); }
-        }
-        render(now);
-      };
-      requestAnimationFrame(loop);
-    }
-  }
 })();
