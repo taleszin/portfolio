@@ -3,7 +3,7 @@ title: "O padrão-ouro de hoje é o legado de amanhã"
 slug: "o-padrao-ouro-de-hoje-e-o-legado-de-amanha"
 description: "Toda ferramenta que já foi sinal de seriedade técnica virou, um dia, coisa do passado. Uma reflexão sobre setup, ego e o que de fato separa quem entrega de quem só tem opinião sobre o editor dos outros."
 category: "IA"
-tags: ["agentes de código", "claude code", "carreira", "engenharia de software", "opinião"]
+tags: ["agentes de código", "inteligência artificial", "carreira", "engenharia de software", "opinião"]
 order: 17
 publishedAt: "2026-12-08"
 ---
@@ -38,26 +38,21 @@ Quem desdenha do setup alheio costuma cometer os dois erros de uma vez: trata o 
 
 ## Ferramenta crua não é método
 
-Acompanho IA aplicada a código desde quando a coisa mais impressionante que ela fazia era completar uma linha, e isso já parecia bruxaria. Passei por cada fase, do autocomplete ao chat no navegador, do agente no repositório a um time de agentes, e contei esse caminho em [Do autocomplete à orquestração](../do-autocomplete-a-orquestracao/). O que aprendi nesse percurso é que o ganho não vem da ferramenta crua. Vem de adaptá-la ao próprio fluxo, de trabalho e até de organização pessoal, até ela parecer feita sob medida.
+Acompanho IA aplicada a código desde quando a coisa mais impressionante que ela fazia era completar uma linha, e isso já parecia bruxaria. O que aprendi de lá pra cá é que o ganho não vem da ferramenta crua. Vem do que se constrói em volta dela, peça por peça, cada uma nascida de um problema real. O resultado não cabe num print de "meu setup", e nem precisa.
 
-Hoje meu ambiente de engenharia com IA tem quatro peças que se completam:
-
-- **Contexto.** Centenas de notas de memória, cada uma com uma decisão e o motivo dela, mais um dossiê dos meus projetos. Toda sessão começa sabendo onde está pisando: qual branch publica em produção, qual rede bloqueia o banco, qual erro já cometemos.
-- **Processo.** Eu não peço código, eu passo uma tarefa. Agentes levantam o terreno em paralelo, outro tenta derrubar o plano, outro implementa, revisores por tecnologia apontam arquivo e linha, e um último testa no app de verdade. O que chega em mim já passou por várias camadas de crítica.
-- **Travas.** Ficam no sistema, não no prompt. Push na branch principal, deploy de produção e comando destrutivo no banco param antes de executar e só seguem com autorização explícita. Todo fim de turno roda checagem de tipos, e se algo quebrou, o agente conserta antes de me devolver.
-- **Sustentação.** Modelo barato pra investigar, modelo caro só pra sintetizar e verificar. Gate local em vez de CI paga. E backup do contexto inteiro, três vezes por dia, pra que o agente volte sabendo o que sabe mesmo se a máquina morrer.
-
-Com isso eu falo do jeito mais natural possível e tenho um time de agentes que conhece meus projetos, minha stack e minhas preferências, cooperando pra entregar o que eu quero. Como eu acelero sem perder o controle, contei em [Velocidade com freio](../velocidade-com-freio/).
+Não vou abrir a caixa aqui. Basta dizer que, quando eu peço alguma coisa, ela não chega sozinha. Chega conferida.
 
 ## Quem lê o código, então?
 
-A pergunta do começo parte da ideia de que, sem editor, ninguém olha o código. No meu fluxo acontece o contrário: o código é lido mais vezes do que quando eu programava sozinho. Só que quem lê linha por linha são revisores com papéis diferentes, e nenhum deles pode dizer "isso já é tratado em outro lugar" sem mostrar onde.
+A pergunta do começo pressupõe duas coisas: que sem editor ninguém olha o código, e que quem trabalha com agente nunca escreveu código na mão.
 
-Premissa que não foi conferida no código não passa, e isso não depende de alguém lembrar de olhar: a verificação mora no processo. Saber o que você está fazendo nunca foi sobre qual janela está aberta. É sobre o que acontece entre a ideia e a produção, e quem confere cada passo.
+A segunda é a mais curiosa. Faço Ciência da Computação na UECE. Aprendi PHP em menos de um mês [sem IA pra me salvar](../aprendi-php-em-um-mes-sem-ia/), na base do manual e do erro na tela. Já escrevi [motor de jogo em WebGL puro](../dois-jogos-sem-nenhum-arquivo-de-arte/), sem engine, e [uma ROM pra um tablet de 2014](../taleszin-os-tablet-2014/) que lê o botão de ligar direto do kernel. Não foi o editor que me ensinou a ler código. Foi ter escrito muito, do jeito difícil, antes de existir o jeito fácil.
+
+É por isso que eu sei o que pedir, do que desconfiar e onde olhar. No meu fluxo o código é lido mais vezes do que quando eu programava sozinho, e nenhuma dessas leituras depende de alguém lembrar de olhar. Saber o que você está fazendo nunca foi sobre qual janela está aberta. É sobre o que acontece entre a ideia e a produção, e quem confere cada passo.
 
 ## De que lado da frase
 
-Faço a mim mesmo a pergunta que deixo aqui: se eu tivesse ficado no editor e no autocomplete, teria a produtividade que tenho hoje tocando três produtos ao mesmo tempo? Eu sei a minha resposta.
+Faço a mim mesmo a pergunta que deixo aqui: se eu tivesse ficado no editor e no autocomplete, entregaria no ritmo que entrego hoje? Eu sei a minha resposta.
 
 Isto é mais reflexão do que verdade absoluta. Tem gente excelente trabalhando do jeito clássico, e tem gente usando IA muito mal. Mas quando a ferramenta que a gente usa vira motivo de orgulho, e o orgulho vira régua pra medir os outros, vale desconfiar. Esse incômodo pode ser um bom alerta, desde que sirva pra abrir os olhos e não pra fechar a conversa.
 
