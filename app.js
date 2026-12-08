@@ -56,7 +56,7 @@ try {
     'hero.l1': 'Your idea becomes', 'hero.l2': 'a real product.', 'hero.l3': 'See what I\'ve shipped.',
     'hero.sub': 'Node and TypeScript on the server, React and React Native on the screen, language models in between. In my spare time, I make games.',
     'hero.cta1': 'Message me on WhatsApp', 'hero.cta2': 'See the projects',
-    'hero.me': 'me, in Fortaleza', 'note.desk': 'all of this is live', 'note.leap': 'real search, recorded from the app', 'note.phc': 'it cites the source. always.', 'note.hw': '512 MB. on the real device.', 'journey.cap': 'UECE, Fortaleza',
+    'hero.me': 'me, in Fortaleza', 'note.desk': 'all of this is live', 'note.leap': 'real search, recorded from the app', 'note.phc': 'it cites the source. always.', 'note.hw': '512 MB. on the real device.', 'journey.cap': 'UECE, Fortaleza', 'stamp.live': 'in production',
     'stat.products': 'products in production', 'stat.doctors': 'people have accessed Leap Notes', 'stat.hn': '2.5M', 'stat.dn': '6,100+', 'stat.games': 'playable original games', 'stat.headlines': 'headlines with AI',
     'show.t1': '23K notes saved', 'show.t2': 'App Store · Play', 'show.t3': 'own ROM · 512 MB', 'show.t4': '2.5M headlines', 'show.t5': 'pure WebGL', 'show.t6': '100% procedural', 'show.t7': '3D anatomy', 'show.t8': 'a 2014 tablet', 'show.t9': 'school dashboard', 'show.t10': 'artificial life', 'show.t11': 'AI that cites sources', 'show.t12': 'voice tutor', 'show.t13': '7 med schools', 'show.t14': 'native reader', 'show.t15': 'in-house checkout', 'show.t16': 'native apps, no Gradle',
     'products.eyebrow': '01 · Products', 'products.title': 'Three products live,', 'products.title2': 'with people on the other side.',
@@ -210,5 +210,105 @@ try {
   /* ---------- accent per section ---------- */
   // Cada seção usa a própria cor de caneta.
   $$('[data-accent]').forEach(el => el.style.setProperty('--accent', el.dataset.accent));
+
+
+  /* ---------- caderno vivo ---------- */
+  // Traços se desenham ao entrar na tela, carimbo bate no hero, giz segue o cursor no topo.
+  if (!reduce && 'IntersectionObserver' in window) {
+    const root = document.documentElement;
+    root.classList.add('live');
+    requestAnimationFrame(() => setTimeout(() => root.classList.add('booted'), 60));
+    const svgNS = 'http://www.w3.org/2000/svg';
+    const doodle = (id, cls) => {
+      const s = document.createElementNS(svgNS, 'svg'), u = document.createElementNS(svgNS, 'use');
+      u.setAttribute('href', '#' + id); s.appendChild(u); s.setAttribute('aria-hidden', 'true');
+      if (cls) s.setAttribute('class', cls);
+      return s;
+    };
+
+    // traço de giz embaixo do menu, cresce com a rolagem
+    const bar = document.createElement('i'); bar.className = 'ink-progress'; bar.setAttribute('aria-hidden', 'true'); topbar.appendChild(bar);
+
+    // rabiscos de margem, um por seção, sem ficar em cima do conteúdo
+    [['#produtos', 'd-spiral', 'right:3%;top:40px'], ['#artigos', 'd-squiggle', 'left:2%;top:30px', 1],
+     ['#jogos', 'd-star', 'right:5%;top:60px'], ['#hardware', 'd-spark', 'left:3%;top:50px'],
+     ['#ia', 'd-heart', 'right:4%;top:24px'], ['#stack', 'd-squiggle', 'right:3%;top:70px', 1],
+     ['#contato', 'd-spiral', 'right:8%;top:80px']].forEach(([sel, id, pos, wide]) => {
+      const sec = $(sel); if (!sec) return;
+      if (getComputedStyle(sec).position === 'static') sec.style.position = 'relative';
+      const d = doodle(id, 'margin-doodle' + (wide ? ' wide' : '')); d.style.cssText = pos;
+      sec.appendChild(d);
+    });
+
+    const inkIO = new IntersectionObserver((entries) => {
+      entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add('inked'); inkIO.unobserve(en.target); } });
+    }, { rootMargin: '0px 0px -12% 0px', threshold: 0.2 });
+    $$('.scribble, .circled, .doodle, .margin-doodle, em.serif, .sticker').forEach(el => inkIO.observe(el));
+
+    // menu acompanha a seção em leitura
+    const navLinks = $$('.nav a[href^="#"]');
+    const spy = new IntersectionObserver((entries) => {
+      entries.forEach(en => {
+        if (!en.isIntersecting) return;
+        navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + en.target.id));
+      });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    navLinks.forEach(a => { const t = $(a.getAttribute('href')); if (t) spy.observe(t); });
+
+    const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+    // giz de cera seguindo o cursor no hero: grão irregular que some devagar
+    const hero = $('.hero');
+    if (fine && hero) {
+      const cv = document.createElement('canvas'); cv.className = 'crayon-trail'; cv.setAttribute('aria-hidden', 'true');
+      hero.prepend(cv);
+      const ctx = cv.getContext('2d'); let W = 0, H = 0, dpr = Math.min(devicePixelRatio || 1, 1.5);
+      const size = () => { W = hero.clientWidth; H = hero.clientHeight; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); };
+      size(); addEventListener('resize', size, { passive: true });
+      let last = null, idle = 0, running = false;
+      const ink = getComputedStyle(hero).getPropertyValue('--accent').trim() || '#2f5bd0';
+      const grain = (x0, y0, x1, y1) => {
+        const dist = Math.hypot(x1 - x0, y1 - y0), n = Math.max(1, Math.ceil(dist / 1.6));
+        ctx.fillStyle = ink;
+        for (let i = 0; i < n; i++) {
+          const t = i / n, x = x0 + (x1 - x0) * t, y = y0 + (y1 - y0) * t;
+          for (let k = 0; k < 5; k++) {
+            ctx.globalAlpha = .1 + Math.random() * .22;
+            ctx.fillRect(x + (Math.random() - .5) * 5, y + (Math.random() - .5) * 5, 1.3, 1.3);
+          }
+        }
+      };
+      const tick = () => {
+        ctx.globalCompositeOperation = 'destination-out';
+        ctx.globalAlpha = .045; ctx.fillRect(0, 0, W, H);
+        ctx.globalCompositeOperation = 'source-over';
+        if (++idle < 140) requestAnimationFrame(tick); else { running = false; ctx.clearRect(0, 0, W, H); }
+      };
+      hero.addEventListener('pointermove', (e) => {
+        const r = hero.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+        if (last) grain(last[0], last[1], x, y);
+        last = [x, y]; idle = 0;
+        if (!running) { running = true; requestAnimationFrame(tick); }
+      }, { passive: true });
+      hero.addEventListener('pointerleave', () => { last = null; });
+    }
+
+    // clique no papel em branco deixa um rabisco que se desenha e some
+    if (fine) {
+      const marks = ['d-star', 'd-heart', 'd-spark', 'd-spiral', 'd-check'];
+      const inks = ['#2f5bd0', '#cf4436', '#e0742b', '#2f8a57', '#7350c2'];
+      let m = 0;
+      document.addEventListener('click', (e) => {
+        if (e.target.closest('a, button, input, textarea, img, video, figure, .snap, .chat-card, [contenteditable]')) return;
+        if (getSelection && String(getSelection()).length) return;
+        const d = doodle(marks[m % marks.length]), wrap = document.createElement('div');
+        wrap.className = 'ink-dot'; wrap.style.cssText = `left:${e.pageX}px;top:${e.pageY}px;color:${inks[m % inks.length]};rotate:${(Math.random() * 40 - 20).toFixed(0)}deg`;
+        m++; wrap.appendChild(d); d.style.cssText = 'width:100%;height:100%;overflow:visible';
+        document.body.appendChild(wrap);
+        d.animate([{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }], { duration: 450, easing: 'ease-out', fill: 'forwards' });
+        wrap.animate([{ opacity: 1, scale: .8 }, { opacity: 1, scale: 1, offset: .25 }, { opacity: 0, scale: 1.05 }], { duration: 1600, easing: 'ease-in', fill: 'forwards' }).onfinish = () => wrap.remove();
+      });
+    }
+  }
 
 })();
