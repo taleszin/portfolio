@@ -17,21 +17,28 @@
 <meta name="twitter:title" content="Tales Santiago | Full Stack Engineer">
 <meta name="twitter:description" content="Node, React, React Native e IA em produção. Woolly, Leap-Notes, Portal da História do Ceará e jogos autorais.">
 <meta name="twitter:image" content="https://taleszin.github.io/portfolio/assets/og.png">
-<meta name="theme-color" content="#0a0a0f">
+<meta name="theme-color" content="#f4efe4">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=20261126b">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&family=Shantell+Sans:wght,INFM,BNCE@400..700,0..100,-100..100&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css?v=20261208">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Person","name":"Tales Santiago","jobTitle":"Full Stack Engineer","url":"https://taleszin.github.io/portfolio/","email":"mailto:santiagold116@gmail.com","address":{"@type":"PostalAddress","addressLocality":"Fortaleza","addressRegion":"CE","addressCountry":"BR"},"alumniOf":{"@type":"CollegeOrUniversity","name":"Universidade Estadual do Ceará"},"sameAs":["https://github.com/taleszin"],"knowsAbout":["Node.js","TypeScript","React","React Native","LLM","ASP.NET Core","FastAPI","PostgreSQL","WebGL"]}
 </script>
 </head>
 <body>
-<canvas id="terrain" aria-hidden="true"></canvas>
-<p class="map-label" aria-hidden="true">03°43′S 038°32′W · FORTALEZA</p>
-<div class="cursor" aria-hidden="true"><span class="cursor-dot"></span><span class="cursor-ring"></span></div>
-<div class="progress" aria-hidden="true"><span></span></div>
+<svg class="defs" width="0" height="0" aria-hidden="true" focusable="false">
+  <defs>
+    <filter id="rough" x="-5%" y="-20%" width="110%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="2.6"/></filter>
+    <filter id="crayon" x="-5%" y="-20%" width="110%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="2" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.7 1.75" result="m"/><feComposite in="SourceGraphic" in2="m" operator="in" result="t"/><feTurbulence type="fractalNoise" baseFrequency=".03" numOctaves="2" seed="7" result="w"/><feDisplacementMap in="t" in2="w" scale="2.4"/></filter>
+    <symbol id="d-under" viewBox="0 0 240 18"><path d="M3 12 C 46 5, 92 15, 138 8 S 210 5, 237 9" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><path d="M14 15 C 70 10, 150 14, 226 11" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" opacity=".7"/></symbol>
+    <symbol id="d-circle" viewBox="0 0 120 70"><path d="M64 7 C 98 6, 116 20, 113 37 C 110 56, 76 65, 47 62 C 17 59, 3 44, 7 28 C 11 13, 36 4, 74 10" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></symbol>
+    <symbol id="d-arrow" viewBox="0 0 110 70"><path d="M6 12 C 30 4, 66 8, 84 36 C 88 43, 91 51, 92 60" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="M80 50 L 92 62 L 101 47" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="d-star" viewBox="0 0 40 40"><path d="M20 4 L 23 16 L 36 17 L 25 24 L 30 36 L 20 28 L 10 36 L 14 24 L 4 17 L 17 16 Z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></symbol>
+  </defs>
+</svg>
+<p class="map-label" aria-hidden="true">03°43′S 038°32′W · Fortaleza</p>
 
 <header class="topbar">
   <a href="#top" class="brand" aria-label="Tales Santiago, início"><span class="brand-mark">TS</span><span class="brand-name">Tales Santiago</span></a>
@@ -52,41 +59,36 @@
 <main id="top">
 
 <!-- HERO -->
-<section class="hero" data-accent="#7c8cff">
+<section class="hero" data-accent="#2f5bd0">
   <div class="hero-copy">
     <p class="eyebrow reveal" data-i18n="hero.eyebrow">Full Stack Engineer · Fortaleza, Brasil · remoto</p>
     <h1 class="hero-title">
       <span class="line"><span class="word" data-i18n="hero.l1">Sua ideia vira</span></span>
-      <span class="line"><span class="word" data-i18n="hero.l2">produto de verdade.</span></span>
-      <span class="line"><span class="word serif" data-i18n="hero.l3">Olha o que já entreguei.</span></span>
+      <span class="line"><span class="word under"><span data-i18n="hero.l2">produto de verdade.</span><svg class="under-mark" aria-hidden="true" preserveAspectRatio="none"><use href="#d-under"/></svg></span></span>
+      <span class="line line-hand"><span class="word hand" data-i18n="hero.l3">Olha o que já entreguei.</span><svg class="hand-arrow" aria-hidden="true"><use href="#d-arrow"/></svg></span>
     </h1>
     <ul class="hero-proof reveal" aria-label="Números">
       <li><strong data-i18n="stat.dn">6.100+</strong><span data-i18n="stat.doctors">pessoas já acessaram o Leap Notes</span></li>
       <li><strong data-i18n="stat.hn">2,5 mi</strong><span data-i18n="stat.headlines">manchetes com IA</span></li>
       <li><strong>4</strong><span data-i18n="stat.products">produtos em produção</span></li>
-      <li><strong>3</strong><span data-i18n="stat.games">jogos autorais jogáveis</span></li>
+      <li><strong class="circled">3<svg aria-hidden="true"><use href="#d-circle"/></svg></strong><span data-i18n="stat.games">jogos autorais jogáveis</span></li>
     </ul>
     <div class="hero-cta reveal">
-      <a class="btn btn-primary magnetic" href="https://wa.me/5585984038749?text=Ol%C3%A1%20Tales!%20Vi%20seu%20portf%C3%B3lio%20e%20quero%20conversar." target="_blank" rel="noopener"><span data-i18n="hero.cta1">Falar no WhatsApp</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
-      <a class="btn btn-ghost magnetic" href="#produtos" data-i18n="hero.cta2">Ver os projetos</a>
+      <a class="btn btn-primary" href="https://wa.me/5585984038749?text=Ol%C3%A1%20Tales!%20Vi%20seu%20portf%C3%B3lio%20e%20quero%20conversar." target="_blank" rel="noopener"><span data-i18n="hero.cta1">Falar no WhatsApp</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+      <a class="btn btn-ghost" href="#produtos" data-i18n="hero.cta2">Ver os projetos</a>
     </div>
   </div>
-  <div class="mosaic" id="mosaic" aria-label="Telas reais dos projetos" role="img">
-    <div class="mosaic-plane">
-      <div class="mosaic-col"><div class="mosaic-track"><a class="tile" href="#leapnotes" tabindex="-1"><img src="assets/img/m/leap-anatomia3d-hero.webp" alt="" width="520" height="325" decoding="async"><span class="tile-tag"><b>Leap Notes</b><i data-i18n="show.t1">23 mil notas salvas</i></span></a><a class="tile" href="#woolly" tabindex="-1"><img src="assets/img/m/woolly-store-1.webp" alt="" width="462" height="616" decoding="async"><span class="tile-tag"><b>Woolly</b><i data-i18n="show.t2">App Store · Play</i></span></a><a class="tile is-tablet" href="#hardware" tabindex="-1"><img src="assets/img/m/tablet-home.webp" alt="" width="520" height="312" decoding="async"><span class="tile-tag"><b>Taleszin OS</b><i data-i18n="show.t8">tablet de 2014</i></span></a><a class="tile" href="#phc" tabindex="-1"><img src="assets/img/m/phc-home.webp" alt="" width="520" height="325" loading="lazy" decoding="async"><span class="tile-tag"><b>Portal da História</b><i data-i18n="show.t4">2,5 mi manchetes</i></span></a><a class="tile" href="#leapnotes" tabindex="-1"><img src="assets/img/m/leap-checkout.webp" alt="" width="520" height="366" loading="lazy" decoding="async"><span class="tile-tag"><b>Leap Notes</b><i data-i18n="show.t15">checkout próprio</i></span></a><a class="tile" aria-hidden="true" href="#leapnotes" tabindex="-1"><img src="assets/img/m/leap-anatomia3d-hero.webp" alt="" width="520" height="325" loading="lazy" decoding="async"><span class="tile-tag"><b>Leap Notes</b><i data-i18n="show.t1">23 mil notas salvas</i></span></a><a class="tile" aria-hidden="true" href="#woolly" tabindex="-1"><img src="assets/img/m/woolly-store-1.webp" alt="" width="462" height="616" loading="lazy" decoding="async"><span class="tile-tag"><b>Woolly</b><i data-i18n="show.t2">App Store · Play</i></span></a><a class="tile is-tablet" aria-hidden="true" href="#hardware" tabindex="-1"><img src="assets/img/m/tablet-home.webp" alt="" width="520" height="312" loading="lazy" decoding="async"><span class="tile-tag"><b>Taleszin OS</b><i data-i18n="show.t8">tablet de 2014</i></span></a><a class="tile" aria-hidden="true" href="#phc" tabindex="-1"><img src="assets/img/m/phc-home.webp" alt="" width="520" height="325" loading="lazy" decoding="async"><span class="tile-tag"><b>Portal da História</b><i data-i18n="show.t4">2,5 mi manchetes</i></span></a><a class="tile" aria-hidden="true" href="#leapnotes" tabindex="-1"><img src="assets/img/m/leap-checkout.webp" alt="" width="520" height="366" loading="lazy" decoding="async"><span class="tile-tag"><b>Leap Notes</b><i data-i18n="show.t15">checkout próprio</i></span></a></div></div>
-      <div class="mosaic-col"><div class="mosaic-track"><a class="tile" href="#woolly" tabindex="-1"><img src="assets/img/m/woolly-painel-inicio.webp" alt="" width="520" height="325" decoding="async"><span class="tile-tag"><b>Woolly</b><i data-i18n="show.t9">painel das escolas</i></span></a><a class="tile" href="#jogos" tabindex="-1"><img src="assets/img/m/fuelmania-poster.webp" alt="" width="520" height="293" decoding="async"><span class="tile-tag"><b>FUELMANIA</b><i data-i18n="show.t6">100% procedural</i></span></a><a class="tile is-tablet is-portrait" href="#hardware" tabindex="-1"><img src="assets/img/m/tablet-diag.webp" alt="" width="312" height="520" decoding="async"><span class="tile-tag"><b>Taleszin OS</b><i data-i18n="show.t3">ROM própria · 512 MB</i></span></a><a class="tile" href="#leapnotes" tabindex="-1"><img src="assets/img/m/leap-anatomia3d-mobile.webp" alt="" width="416" height="554" loading="lazy" decoding="async"><span class="tile-tag"><b>Leap Notes</b><i data-i18n="show.t7">anatomia 3D</i></span></a><a class="tile is-tablet" href="#hardware" tabindex="-1"><img src="assets/img/m/tablet-estante.webp" alt="" width="520" height="312" loading="lazy" decoding="async"><span class="tile-tag"><b>Estante</b><i data-i18n="show.t14">leitor nativo</i></span></a><a class="tile" href="#phc" tabindex="-1"><img src="assets/img/m/phc-jornais.webp" alt="" width="520" height="468" loading="lazy" decoding="async"><span class="tile-tag"><b>Portal da História</b><i data-i18n="show.t11">IA que cita a fonte</i></span></a><a class="tile" aria-hidden="true" href="#woolly" tabindex="-1"><img src="assets/img/m/woolly-painel-inicio.webp" alt="" width="520" height="325" loading="lazy" decoding="async"><span class="tile-tag"><b>Woolly</b><i data-i18n="show.t9">painel das escolas</i></span></a><a class="tile" aria-hidden="true" href="#jogos" tabindex="-1"><img src="assets/img/m/fuelmania-poster.webp" alt="" width="520" height="293" loading="lazy" decoding="async"><span class="tile-tag"><b>FUELMANIA</b><i data-i18n="show.t6">100% procedural</i></span></a><a class="tile is-tablet is-portrait" aria-hidden="true" href="#hardware" tabindex="-1"><img src="assets/img/m/tablet-diag.webp" alt="" width="312" height="520" loading="lazy" decoding="async"><span class="tile-tag"><b>Taleszin OS</b><i data-i18n="show.t3">ROM própria · 512 MB</i></span></a><a class="tile" aria-hidden="true" href="#leapnotes" tabindex="-1"><img src="assets/img/m/leap-anatomia3d-mobile.webp" alt="" width="416" height="554" loading="lazy" decoding="async"><span class="tile-tag"><b>Leap Notes</b><i data-i18n="show.t7">anatomia 3D</i></span></a><a class="tile is-tablet" aria-hidden="true" href="#hardware" tabindex="-1"><img src="assets/img/m/tablet-estante.webp" alt="" width="520" height="312" loading="lazy" decoding="async"><span class="tile-tag"><b>Estante</b><i data-i18n="show.t14">leitor nativo</i></span></a><a class="tile" aria-hidden="true" href="#phc" tabindex="-1"><img src="assets/img/m/phc-jornais.webp" alt="" width="520" height="468" loading="lazy" decoding="async"><span class="tile-tag"><b>Portal da História</b><i data-i18n="show.t11">IA que cita a fonte</i></span></a></div></div>
-      <div class="mosaic-col"><div class="mosaic-track"><a class="tile" href="#woolly" tabindex="-1"><img src="assets/img/m/woolly-store-2.webp" alt="" width="462" height="616" decoding="async"><span class="tile-tag"><b>Woolly</b><i data-i18n="show.t12">tutor por voz</i></span></a><a class="tile" href="#jogos" tabindex="-1"><img src="assets/img/m/hylo-cover.webp" alt="" width="520" height="290" decoding="async"><span class="tile-tag"><b>HYLOMORPH</b><i data-i18n="show.t10">vida artificial</i></span></a><a class="tile" href="#jogos" tabindex="-1"><img src="assets/img/m/geosumo-fight.webp" alt="" width="520" height="325" decoding="async"><span class="tile-tag"><b>GEO SUMO</b><i data-i18n="show.t5">WebGL puro</i></span></a><a class="tile is-tablet is-portrait" href="#hardware" tabindex="-1"><img src="assets/img/m/tablet-bateria.webp" alt="" width="312" height="520" loading="lazy" decoding="async"><span class="tile-tag"><b>Taleszin OS</b><i data-i18n="show.t16">apps nativos sem Gradle</i></span></a><a class="tile" href="#leapnotes" tabindex="-1"><img src="assets/img/m/leap-hub-desktop.webp" alt="" width="520" height="325" loading="lazy" decoding="async"><span class="tile-tag"><b>Leap Notes</b><i data-i18n="show.t13">7 faculdades</i></span></a><a class="tile" aria-hidden="true" href="#woolly" tabindex="-1"><img src="assets/img/m/woolly-store-2.webp" alt="" width="462" height="616" loading="lazy" decoding="async"><span class="tile-tag"><b>Woolly</b><i data-i18n="show.t12">tutor por voz</i></span></a><a class="tile" aria-hidden="true" href="#jogos" tabindex="-1"><img src="assets/img/m/hylo-cover.webp" alt="" width="520" height="290" loading="lazy" decoding="async"><span class="tile-tag"><b>HYLOMORPH</b><i data-i18n="show.t10">vida artificial</i></span></a><a class="tile" aria-hidden="true" href="#jogos" tabindex="-1"><img src="assets/img/m/geosumo-fight.webp" alt="" width="520" height="325" loading="lazy" decoding="async"><span class="tile-tag"><b>GEO SUMO</b><i data-i18n="show.t5">WebGL puro</i></span></a><a class="tile is-tablet is-portrait" aria-hidden="true" href="#hardware" tabindex="-1"><img src="assets/img/m/tablet-bateria.webp" alt="" width="312" height="520" loading="lazy" decoding="async"><span class="tile-tag"><b>Taleszin OS</b><i data-i18n="show.t16">apps nativos sem Gradle</i></span></a><a class="tile" aria-hidden="true" href="#leapnotes" tabindex="-1"><img src="assets/img/m/leap-hub-desktop.webp" alt="" width="520" height="325" loading="lazy" decoding="async"><span class="tile-tag"><b>Leap Notes</b><i data-i18n="show.t13">7 faculdades</i></span></a></div></div>
-    </div>
+  <div class="desk" id="mosaic" role="img" aria-label="Telas reais dos projetos">
+    <a class="snap snap-leap" href="#leapnotes" tabindex="-1"><img src="assets/img/m/leap-hub-desktop.webp" alt="" width="520" height="325" decoding="async"><span class="snap-note"><b>Leap Notes</b> <i data-i18n="show.t13">7 faculdades</i></span></a>
+    <a class="snap snap-phc" href="#phc" tabindex="-1"><img src="assets/img/m/phc-jornais.webp" alt="" width="520" height="468" decoding="async"><span class="snap-note"><b>Portal da História</b> <i data-i18n="show.t4">2,5 mi manchetes</i></span></a>
+    <a class="snap snap-woolly is-phone" href="#woolly" tabindex="-1"><img src="assets/img/m/woolly-store-1.webp" alt="" width="462" height="616" decoding="async"><span class="snap-note"><b>Woolly</b> <i data-i18n="show.t2">App Store · Play</i></span></a>
+    <a class="snap snap-tablet is-tablet" href="#hardware" tabindex="-1"><img src="assets/img/m/tablet-home.webp" alt="" width="520" height="312" decoding="async"><span class="snap-note"><b>Taleszin OS</b> <i data-i18n="show.t8">tablet de 2014</i></span></a>
+    <a class="snap snap-fuel" href="#jogos" tabindex="-1"><img src="assets/img/m/fuelmania-poster.webp" alt="" width="520" height="293" decoding="async"><span class="snap-note"><b>FUELMANIA</b> <i data-i18n="show.t6">100% procedural</i></span></a>
+    <figure class="polaroid snap-me"><img src="assets/img/tales.webp" alt="" width="675" height="900" decoding="async"><figcaption data-i18n="hero.me">eu, em Fortaleza</figcaption></figure>
+    <svg class="doodle doodle-star" aria-hidden="true"><use href="#d-star"/></svg>
+    <p class="scribble scribble-desk" aria-hidden="true" data-i18n="note.desk">tudo isso tá no ar</p>
   </div>
 </section>
-
-<!-- MARQUEE -->
-<div class="marquee" aria-hidden="true">
-  <div class="marquee-track">
-    <span>Node.js</span><span>TypeScript</span><span>React</span><span>React Native</span><span>Next.js</span><span>LLM &amp; agentes</span><span>Supabase</span><span>PostgreSQL</span><span>ASP.NET Core</span><span>FastAPI</span><span>WebGL</span><span>Three.js</span><span>Stripe</span><span>Sentry</span><span>PostHog</span>
-    <span>Node.js</span><span>TypeScript</span><span>React</span><span>React Native</span><span>Next.js</span><span>LLM &amp; agentes</span><span>Supabase</span><span>PostgreSQL</span><span>ASP.NET Core</span><span>FastAPI</span><span>WebGL</span><span>Three.js</span><span>Stripe</span><span>Sentry</span><span>PostHog</span>
-  </div>
-</div>
 
 <!-- PRODUTOS -->
 <section id="produtos" class="chapter-intro">
@@ -95,9 +97,11 @@
 </section>
 
 <!-- LEAP NOTES -->
-<article class="project" id="leapnotes" data-accent="#7c8cff">
+<article class="project" id="leapnotes" data-accent="#2f5bd0">
   <div class="project-media">
     <figure class="frame browser reveal"><span class="frame-bar"><i></i><i></i><i></i><b>leapnotes.app · busca em ação</b></span><video class="showcase-video" autoplay muted loop playsinline preload="none" poster="assets/img/leap-hub-desktop.webp" data-src="assets/video/leap-busca.mp4" aria-label="Demonstração do fluxo de busca no Leap Notes" width="1280" height="706">Seu navegador não suporta vídeo. A imagem de apresentação do Leap Notes permanece disponível.</video></figure>
+    <img class="sticker sticker-leap" src="assets/img/leap-mascot.webp" alt="" width="439" height="500" loading="lazy" aria-hidden="true">
+    <p class="scribble scribble-leap" aria-hidden="true"><span data-i18n="note.leap">busca de verdade, gravada do app</span><svg aria-hidden="true"><use href="#d-arrow"/></svg></p>
     <figure class="frame phone float-1 reveal"><img src="assets/img/leap-anatomia3d-mobile.webp" alt="Anatomia 3D do Leap Notes no celular" loading="lazy" width="780" height="1688"></figure>
     <figure class="frame browser small float-2 reveal"><span class="frame-bar"><i></i><i></i><i></i></span><img src="assets/img/leap-checkout.webp" alt="Checkout interno do Leap Notes" loading="lazy" width="1600" height="1125"></figure>
   </div>
@@ -128,8 +132,9 @@
 </article>
 
 <!-- WOOLLY -->
-<article class="project flip" id="woolly" data-accent="#f8a634">
+<article class="project flip" id="woolly" data-accent="#e0742b">
   <div class="project-media">
+    <img class="sticker sticker-woolly" src="assets/img/woolly-mascote.webp" alt="" width="654" height="900" loading="lazy" aria-hidden="true">
     <figure class="frame phone reveal"><img src="assets/img/woolly-store-1.webp" alt="Woolly: conversa de estudo com o tutor por voz" loading="lazy" width="1000" height="2164"></figure>
     <figure class="frame phone float-1 reveal"><img src="assets/img/woolly-store-2.webp" alt="Woolly: tela de gamificação" loading="lazy" width="1000" height="2164"></figure>
     <figure class="frame browser small float-2 reveal"><span class="frame-bar"><i></i><i></i><i></i><b data-i18n="woolly.panelbar">painel de coordenação</b></span><img src="assets/img/woolly-painel-inicio.webp" alt="Painel de coordenação do Woolly para escolas" loading="lazy" width="1600" height="1000"></figure>
@@ -161,7 +166,7 @@
 </article>
 
 <!-- PHC -->
-<article class="project" id="phc" data-accent="#e2b04a">
+<article class="project" id="phc" data-accent="#b5830f">
   <div class="project-media">
     <figure class="frame browser reveal"><span class="frame-bar"><i></i><i></i><i></i><b>historiadoceara.com.br</b></span><img src="assets/img/phc-home.webp" alt="Portal da História do Ceará, página inicial com mapa da Serra de Ibiapaba de 1892" loading="lazy" width="1440" height="900"></figure>
     <div class="chat-card float-1 reveal" aria-label="Exemplo de conversa com a IAcema">
@@ -169,6 +174,7 @@
       <p class="chat-a" data-i18n="phc.chata">Em 25 de março de 1884, quatro anos antes da Lei Áurea. Encontrei 3 fatos e 12 manchetes da época. Quer ver as edições?</p>
       <p class="chat-meta">IAcema · 3 tools · <span data-i18n="phc.chatmeta">com citação</span></p>
     </div>
+    <p class="scribble scribble-phc" aria-hidden="true"><svg aria-hidden="true"><use href="#d-arrow"/></svg><span data-i18n="note.phc">cita a fonte. sempre.</span></p>
   </div>
   <div class="project-body">
     <div class="project-head reveal">
@@ -195,7 +201,7 @@
 </article>
 
 <!-- ARTIGOS -->
-<section id="artigos" class="articles" data-accent="#e2b04a">
+<section id="artigos" class="articles" data-accent="#cf4436">
   <p class="eyebrow reveal" data-i18n="articles.eyebrow">02 · Blog</p>
   <h2 class="reveal"><span data-i18n="articles.title">Do primeiro semestre</span> <em class="serif" data-i18n="articles.title2">ao produto no ar.</em></h2>
   <p class="lead reveal" data-i18n="articles.lead">Textos sobre carreira, produto, engenharia e IA em produção: como entrei em Computação sem saber programar, o que aprendi construindo o Leap Notes e o Portal da História do Ceará, e os projetos que faço pra mim mesmo.</p>
@@ -227,7 +233,7 @@
 </section>
 
 <!-- JOGOS -->
-<section id="jogos" class="games" data-accent="#3ef2d6">
+<section id="jogos" class="games" data-accent="#2f8a57">
   <header class="games-head">
     <div>
       <p class="eyebrow reveal" data-i18n="games.eyebrow">03 · Jogos autorais</p>
@@ -237,13 +243,13 @@
       <p class="games-lead" data-i18n="games.lead">É o lado autoral do trabalho. Nenhum dos três usa engine pronta nem asset comprado: o motor, a direção de arte, a trilha e a física saíram do mesmo editor de código. Um deles saiu campeão da disciplina na UECE.</p>
       <ul class="games-stats" aria-label="Jogos em números">
         <li><strong>3</strong><span data-i18n="games.s1">jogos publicados</span></li>
-        <li><strong>0</strong><span data-i18n="games.s2">assets comprados</span></li>
+        <li><strong class="circled">0<svg aria-hidden="true"><use href="#d-circle"/></svg></strong><span data-i18n="games.s2">assets comprados</span></li>
         <li><strong>1</strong><span data-i18n="games.s3">motor WebGL escrito à mão</span></li>
       </ul>
     </div>
   </header>
   <div class="games-cases">
-      <article class="game game-featured" style="--g:#7ed957">
+      <article class="game game-featured" style="--g:#3f8f3a">
         <figure class="reveal"><video class="game-video" autoplay muted loop playsinline preload="metadata" poster="assets/img/fuelmania-poster.jpg" aria-label="Demonstração do FUELMANIA, um simulador de posto de gasolina" width="1280" height="720"><source src="assets/video/fuelmania-loop.webm" type="video/webm"><source src="assets/video/fuelmania-loop.mp4" type="video/mp4">Seu navegador não suporta vídeo. A imagem de apresentação do FUELMANIA permanece disponível.</video><span class="game-live" aria-hidden="true">simulação ao vivo</span></figure>
         <div class="game-body">
           <p class="game-kicker reveal"><span data-i18n="game.fuel.k">Simulador de gestão · 3D · web e Android</span></p>
@@ -258,7 +264,7 @@
           <p class="links reveal"><a class="link-arrow" href="https://bomba-cheia.vercel.app" target="_blank" rel="noopener" data-i18n="link.play">Jogar no navegador</a></p>
         </div>
       </article>
-      <article class="game game-flip" style="--g:#3ef2d6">
+      <article class="game game-flip" style="--g:#1f7f86">
         <figure class="reveal"><img src="assets/img/geosumo-fight.webp" alt="GEO SUMO: dois lutadores geométricos numa arena neon" loading="lazy" width="1440" height="900"><img class="alt" src="assets/img/geosumo-menu.webp" alt="" aria-hidden="true" loading="lazy" width="1440" height="900"></figure>
         <div class="game-body">
           <p class="game-kicker reveal"><span data-i18n="game.geo.k">Arena fighter · WebGL puro</span> · <b data-i18n="game.geo.award">campeão da disciplina na categoria jogos 3D, UECE</b></p>
@@ -273,7 +279,7 @@
           <p class="links reveal"><a class="link-arrow" href="https://taleszin.github.io/geosumo/" target="_blank" rel="noopener" data-i18n="link.play">Jogar no navegador</a><a class="link-arrow" href="https://github.com/taleszin/geosumo" target="_blank" rel="noopener" data-i18n="link.code">Ver o código</a></p>
         </div>
       </article>
-      <article class="game" style="--g:#59f28a">
+      <article class="game" style="--g:#2f8a57">
         <figure class="reveal"><img src="assets/img/hylo-cover.webp" alt="Arte de capa do Hylomorph: um cubo verde num tanque de laboratório" loading="lazy" width="1440" height="803"><img class="alt" src="assets/img/hylo-ui.webp" alt="" aria-hidden="true" loading="lazy" width="1440" height="900"></figure>
         <div class="game-body">
           <p class="game-kicker reveal"><span data-i18n="game.hylo.k">Simulador de vida artificial · pixel art · Phaser</span></p>
@@ -292,7 +298,7 @@
 </section>
 
 <!-- HARDWARE: TALESZIN OS -->
-<section id="hardware" class="hw" data-accent="#ff7a1a">
+<section id="hardware" class="hw" data-accent="#d9572b">
   <header class="hw-head">
     <div>
       <p class="eyebrow reveal" data-i18n="hw.eyebrow">04 · Baixo nível</p>
@@ -312,6 +318,7 @@
         <img src="assets/img/tablet-fliperama.webp" alt="Fliperama, a grade de jogos homebrew com capas" loading="lazy" width="800" height="480">
         <img src="assets/img/tablet-supercooked.webp" alt="Supercooked, um jogo homebrew de Super Nintendo, rodando a 60 quadros por segundo" loading="lazy" width="800" height="480">
       </div>
+      <p class="scribble scribble-hw" aria-hidden="true"><span data-i18n="note.hw">512 MB. no aparelho de verdade.</span><svg aria-hidden="true"><use href="#d-arrow"/></svg></p>
       <figcaption class="tablet-label" aria-hidden="true"><span>M7s · RK3026 · 512 MB</span><b data-i18n="hw.live">no aparelho de verdade</b></figcaption>
     </figure>
     <figure class="tablet tablet-portrait" aria-label="App Diagnóstico">
@@ -357,7 +364,7 @@ echo b &gt; /proc/sysrq-trigger</code></pre>
 </section>
 
 <!-- IA -->
-<section id="ia" class="ai" data-accent="#c4a6ff">
+<section id="ia" class="ai" data-accent="#7350c2">
   <p class="eyebrow reveal" data-i18n="ai.eyebrow">05 · IA em produção</p>
   <h2 class="reveal"><span data-i18n="ai.title">Cinco integrações de LLM</span> <em class="serif" data-i18n="ai.title2">com usuário na ponta.</em></h2>
   <p class="lead reveal" data-i18n="ai.lead">Não é demo. Cada uma tem custo por token monitorado, prompt versionado e um problema de produto que ela resolve.</p>
@@ -372,7 +379,7 @@ echo b &gt; /proc/sysrq-trigger</code></pre>
 </section>
 
 <!-- STACK -->
-<section id="stack" class="stack" data-accent="#c4a6ff">
+<section id="stack" class="stack" data-accent="#2f5bd0">
   <p class="eyebrow reveal" data-i18n="stack.eyebrow">06 · Stack</p>
   <h2 class="reveal"><span data-i18n="stack.title">O que eu uso</span> <em class="serif" data-i18n="stack.title2">quando o produto é sério.</em></h2>
   <div class="stack-grid">
@@ -408,11 +415,11 @@ echo b &gt; /proc/sysrq-trigger</code></pre>
 </section>
 
 <!-- JORNADA -->
-<section id="jornada" class="journey" data-accent="#c4a6ff">
+<section id="jornada" class="journey" data-accent="#2f5bd0">
   <div class="journey-intro">
     <p class="eyebrow reveal" data-i18n="journey.eyebrow">07 · Jornada</p>
     <h2 class="reveal"><span data-i18n="journey.title">Quatro anos e meio</span> <em class="serif" data-i18n="journey.title2">de código que foi para produção.</em></h2>
-    <figure class="portrait reveal"><img src="assets/img/tales.webp" alt="Tales Santiago" width="900" height="1200" loading="lazy"></figure>
+    <figure class="portrait polaroid reveal"><img src="assets/img/tales.webp" alt="Tales Santiago" width="675" height="900" loading="lazy"><figcaption data-i18n="journey.cap">UECE, Fortaleza</figcaption></figure>
     <p class="reveal" data-i18n="journey.bio">Sou de Fortaleza. Faço Ciência da Computação na UECE, em conclusão, e trabalho como engenheiro desde 2022. Gosto de ficar entre o produto e a técnica: desenhar a mecânica de engajamento e depois implementar de ponta a ponta. Prefiro solução enxuta a arquitetura de vitrine.</p>
   </div>
   <ol class="timeline">
@@ -426,14 +433,14 @@ echo b &gt; /proc/sysrq-trigger</code></pre>
 </section>
 
 <!-- CONTATO -->
-<section id="contato" class="contact" data-accent="#c4a6ff">
+<section id="contato" class="contact" data-accent="#cf4436">
   <p class="eyebrow reveal" data-i18n="contact.eyebrow">08 · Contato</p>
   <h2 class="reveal"><span data-i18n="contact.title">Tem um produto para construir?</span> <em class="serif" data-i18n="contact.title2">Vamos conversar.</em></h2>
   <p class="lead reveal" data-i18n="contact.lead">Disponível para vagas remotas e presenciais em Fortaleza, full stack ou mobile. Respondo em menos de 24 horas.</p>
   <div class="contact-grid reveal">
-    <a class="contact-card magnetic" href="https://wa.me/5585984038749?text=Ol%C3%A1%20Tales!%20Vi%20seu%20portf%C3%B3lio%20e%20quero%20conversar." target="_blank" rel="noopener"><span class="contact-k">WhatsApp</span><span class="contact-v">+55 85 98403-8749</span></a>
-    <a class="contact-card magnetic" href="mailto:santiagold116@gmail.com"><span class="contact-k">E-mail</span><span class="contact-v">santiagold116@gmail.com</span></a>
-    <a class="contact-card magnetic" href="https://github.com/taleszin" target="_blank" rel="noopener"><span class="contact-k">GitHub</span><span class="contact-v">github.com/taleszin</span></a>
+    <a class="contact-card" href="https://wa.me/5585984038749?text=Ol%C3%A1%20Tales!%20Vi%20seu%20portf%C3%B3lio%20e%20quero%20conversar." target="_blank" rel="noopener"><span class="contact-k">WhatsApp</span><span class="contact-v">+55 85 98403-8749</span></a>
+    <a class="contact-card" href="mailto:santiagold116@gmail.com"><span class="contact-k">E-mail</span><span class="contact-v">santiagold116@gmail.com</span></a>
+    <a class="contact-card" href="https://github.com/taleszin" target="_blank" rel="noopener"><span class="contact-k">GitHub</span><span class="contact-v">github.com/taleszin</span></a>
   </div>
 </section>
 
@@ -444,6 +451,6 @@ echo b &gt; /proc/sysrq-trigger</code></pre>
   <p class="footer-links"><a href="https://github.com/taleszin/portfolio" target="_blank" rel="noopener" data-i18n="footer.src">código desta página</a></p>
 </footer>
 
-<script src="app.js?v=20261126b" defer></script>
+<script src="app.js?v=20261208" defer></script>
 </body>
 </html>
