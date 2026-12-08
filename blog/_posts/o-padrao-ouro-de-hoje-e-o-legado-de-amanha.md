@@ -10,7 +10,7 @@ publishedAt: "2026-12-08"
 
 Existe uma pergunta que aparece com alguma frequência em roda de desenvolvedor. Alguém conta que trabalha quase todo o tempo com um agente de IA, e logo vem, num tom de quem está um degrau acima: "mas você sabe o que está fazendo no nível do código?". Como se o editor aberto na tela fosse um atestado de competência.
 
-Eu trabalho exatamente assim, então a pergunta me interessa. E acho que ela diz mais sobre quem pergunta do que sobre quem responde.
+A pergunta em si é legítima. O tom é que entrega o resto: costuma dizer mais sobre quem pergunta do que sobre quem responde.
 
 ## Toda ferramenta já foi a certa
 
@@ -36,9 +36,7 @@ Eu acrescento o contrário. Se não existe bala de prata, também não existe ba
 
 Quem desdenha do setup alheio costuma cometer os dois erros de uma vez: trata o próprio jeito de trabalhar como bala de prata e o do outro como bala de festim.
 
-## Não cheguei aqui por preguiça
-
-Eu uso o Claude pra praticamente tudo, e não foi por preguiça de abrir um editor. Talvez um pouco, confesso.
+## Ferramenta crua não é método
 
 Acompanho IA aplicada a código desde quando a coisa mais impressionante que ela fazia era completar uma linha, e isso já parecia bruxaria. Passei por cada fase, do autocomplete ao chat no navegador, do agente no repositório a um time de agentes, e contei esse caminho em [Do autocomplete à orquestração](../do-autocomplete-a-orquestracao/). O que aprendi nesse percurso é que o ganho não vem da ferramenta crua. Vem de adaptá-la ao próprio fluxo, de trabalho e até de organização pessoal, até ela parecer feita sob medida.
 
@@ -55,7 +53,7 @@ Com isso eu falo do jeito mais natural possível e tenho um time de agentes que 
 
 A pergunta do começo parte da ideia de que, sem editor, ninguém olha o código. No meu fluxo acontece o contrário: o código é lido mais vezes do que quando eu programava sozinho. Só que quem lê linha por linha são revisores com papéis diferentes, e nenhum deles pode dizer "isso já é tratado em outro lugar" sem mostrar onde.
 
-Já tive PR devolvida porque uma premissa nunca tinha sido conferida no código. A conclusão não foi voltar pro editor. Foi colocar a verificação no processo, pra não depender de eu lembrar de olhar. Saber o que você está fazendo nunca foi sobre qual janela está aberta. É sobre o que acontece entre a ideia e a produção, e quem confere cada passo.
+Premissa que não foi conferida no código não passa, e isso não depende de alguém lembrar de olhar: a verificação mora no processo. Saber o que você está fazendo nunca foi sobre qual janela está aberta. É sobre o que acontece entre a ideia e a produção, e quem confere cada passo.
 
 ## De que lado da frase
 
