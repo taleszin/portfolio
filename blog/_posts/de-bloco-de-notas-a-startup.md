@@ -9,7 +9,7 @@ publishedAt: "2026-06-02"
 cover: "img/leap-hub-desktop.webp"
 ---
 
-A primeira versão do Leap Notes não tinha nada de medicina. Era login, cadastro e notas. Um bloco de notas com conta de usuário, basicamente. Hoje é a ferramenta de estudo e plantão de mais de 6.100 pessoas, com mais de 23 mil notas clínicas salvas, anatomia 3D, assistente de IA e checkout próprio. Ninguém sentou e desenhou esse produto inteiro no começo. Ele cresceu porque as pessoas usavam e pediam mais, e porque a gente aprendeu a escolher quais pedidos atender.
+A primeira versão do Leap Notes não tinha nada de medicina. Era login, cadastro e notas. Um bloco de notas com conta de usuário, basicamente. Hoje é a ferramenta de estudo e plantão de mais de 1.100 pessoas, com mais de 8 mil notas clínicas escritas, anatomia 3D, assistente de IA e checkout próprio. Ninguém sentou e desenhou esse produto inteiro no começo. Ele cresceu porque as pessoas usavam e pediam mais, e porque a gente aprendeu a escolher quais pedidos atender.
 
 ## O problema era de quem estava no plantão
 
@@ -54,4 +54,4 @@ Crescimento orgânico tem uma vantagem que eu só entendi depois: quem chega já
 
 O Leap funciona porque a sociedade junta duas competências que raramente moram na mesma mesa. Meus sócios trazem a clínica: sabem o que trava um plantão, qual conduta é consultada às três da manhã, que linguagem um residente confia. Eu trago a outra metade: transformar isso em produto que aguenta milhares de pessoas usando ao mesmo tempo, decidir o que vira feature e o que vira ruído, e garantir que nada chega em produção sem passar por teste. Nenhum lado sozinho teria feito o Leap.
 
-Hoje o Leap é um dos maiores cases de startup nascida dentro da UECE. Começou como um bloco de notas feito por quem precisava dele, e se sustenta e cresce sem um real em anúncio. Tá em [leapnotes.app](https://leapnotes.app).
+Hoje o Leap é um caso de startup nascida dentro da UECE. Começou como um bloco de notas feito por quem precisava dele, e se sustenta e cresce sem um real em anúncio. Tá em [leapnotes.app](https://leapnotes.app).
